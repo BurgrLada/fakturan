@@ -46,7 +46,8 @@ COPY scripts/isdoc-smoke.mjs ./scripts/
 # Fails the build when tracing dropped the XSD, the xmllint worker or its wasm.
 RUN node scripts/isdoc-smoke.mjs
 COPY docker-entrypoint.sh /usr/local/bin/docker-entrypoint.sh
-RUN mkdir -p /data && chown node:node /data
+# Next writes the image optimizer cache under .next/cache at runtime.
+RUN mkdir -p /data .next/cache && chown node:node /data .next/cache
 USER node
 VOLUME /data
 EXPOSE 3000
